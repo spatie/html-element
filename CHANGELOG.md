@@ -2,6 +2,17 @@
 
 All Notable changes to `spatie/html-element` will be documented in this file
 
+## 1.1.5 - 2026-12-15
+
+### What changed
+
+- Fix PHP 8.1+ `trim(null)` deprecation when rendering attributes without values, such as `input[disabled]` and `input[required]`. HTML output remains unchanged.
+- Add regression coverage for valueless attributes.
+
+Thanks to @mokshupadhyay (Moksh Upadhyay) for the fix and regression test in #21.
+
+**Full changelog**: https://github.com/spatie/html-element/compare/1.1.4...1.1.5
+
 ## 1.1.4 - 2022-01-09
 
 - fix release
