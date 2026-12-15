@@ -72,7 +72,7 @@ class AbbreviationParser
         $key = $keyValueSet[0];
         $value = $keyValueSet[1] ?? null;
 
-        $this->attributes[$key] = trim($value, '\'"');
+        $this->attributes[$key] = trim($value ?? '', '\'"');
     }
 
     protected function parseElement(string $element)

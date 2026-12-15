@@ -89,6 +89,26 @@ class AbbreviationParserTest extends TestCase
     }
 
     /** @test */
+    public function it_does_not_trigger_deprecations_for_attributes_without_values()
+    {
+        $errors = [];
+
+        set_error_handler(function (int $level, string $message) use (&$errors) {
+            $errors[] = $message;
+
+            return true;
+        });
+
+        try {
+            AbbreviationParser::parse('input[required]');
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $errors);
+    }
+
+    /** @test */
     public function it_can_parse_attributes_and_classes()
     {
         $this->assertEquals(
